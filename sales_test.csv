@@ -1,0 +1,8 @@
+date,product,region,sales,profit,quantity
+2026-01-01,Laptop,Delhi,50000,8000,5
+2026-01-02,Phone,Mumbai,30000,5000,10
+2026-01-03,Laptop,Delhi,55000,9000,6
+2026-01-04,Tablet,Pune,20000,3000,8
+2026-01-05,Phone,Mumbai,35000,6000,12
+2026-01-06,Laptop,Delhi,60000,10000,7
+2026-01-07,Tablet,Pune,25000,4000,9
