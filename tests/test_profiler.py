@@ -1,42 +1,95 @@
 import pandas as pd
 
-from src.profiler import profile_dataframe
+from src.profiler import (
+    profile_dataframe,
+    create_llm_metadata
+)
 
 
-df = pd.DataFrame({
-    "date": [
-        "2026-01-01",
-        "2026-01-02",
-        "2026-01-03",
-        "2026-01-04",
-        "2026-01-05"
-    ],
+# ==================================================
+# LOAD DATASET
+# ==================================================
 
-    "sales": [
-        100,
-        150,
-        200,
-        180,
-        250
-    ],
-
-    "city": [
-        "Delhi",
-        "Mumbai",
-        "Delhi",
-        "Pune",
-        "Mumbai"
-    ]
-})
+df = pd.read_csv(
+    "netflix_titles.csv"
+)
 
 
-profile = profile_dataframe(df)
+# ==================================================
+# PROFILE
+# ==================================================
 
-print("\nDATE COLUMNS")
-print(profile["date_columns"])
+profile = profile_dataframe(
+    df
+)
 
-print("\nNUMERIC COLUMNS")
-print(profile["numeric_columns"])
 
-print("\nCATEGORICAL COLUMNS")
-print(profile["categorical_columns"])
+print("\n==============================")
+print("PROFILE")
+print("==============================")
+
+
+print("\nNumeric:")
+print(
+    profile["numeric_columns"]
+)
+
+
+print("\nCategorical:")
+print(
+    profile["categorical_columns"]
+)
+
+
+print("\nDate:")
+print(
+    profile["date_columns"]
+)
+
+
+print("\nYear:")
+print(
+    profile["year_columns"]
+)
+
+
+print("\nText:")
+print(
+    profile["text_columns"]
+)
+
+
+print("\nMeasurement:")
+print(
+    profile["measurement_columns"]
+)
+
+
+print("\nCharacteristics:")
+
+for column, info in profile[
+    "column_characteristics"
+].items():
+
+    print(
+        f"{column}: "
+        f"{info}"
+    )
+
+
+# ==================================================
+# LLM METADATA
+# ==================================================
+
+metadata = create_llm_metadata(
+    df,
+    profile
+)
+
+
+print("\n==============================")
+print("LLM METADATA")
+print("==============================")
+
+
+print(metadata)
